@@ -42,7 +42,8 @@
         "symfony/web-link": "8.0.*",
         "symfony/yaml": "8.0.*",
         "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.0"
+        "twig/twig": "^2.12|^3.0",
+        "yoanbernabeu/music-gpt-bundle": "*"
     },
     "config": {
         "allow-plugins": {

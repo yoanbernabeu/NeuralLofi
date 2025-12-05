@@ -321,5 +321,8 @@
     },
     "twig/extra-bundle": {
         "version": "v3.22.1"
+    },
+    "yoanbernabeu/music-gpt-bundle": {
+        "version": "V0.1.0"
     }
 }

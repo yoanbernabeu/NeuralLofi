@@ -1,0 +1,4 @@
+music_gpt:
+    api:
+        api_key: '%env(MUSIC_GPT_API_KEY)%'
+

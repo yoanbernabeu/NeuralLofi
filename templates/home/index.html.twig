@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Neural_Lofi | AI Music Generator{% endblock %}
+
+{% block stylesheets %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+<div class="app-container">
+    <aside class="generator-panel">
+        <div class="brand">
+            <i class="fas fa-brain"></i> Neural_Lofi
+        </div>
+
+        <div>
+            <div class="section-title"><i class="fas fa-music"></i> Style Musical</div>
+            <div class="style-grid">
+                <div class="radio-card">
+                    <input type="radio" name="style" id="classic" value="classic" checked>
+                    <label for="classic">Classic Lo-Fi Hip Hop</label>
+                </div>
+                <div class="radio-card">
+                    <input type="radio" name="style" id="indian" value="indian">
+                    <label for="indian">Indian Lo-Fi</label>
+                </div>
+                <div class="radio-card">
+                    <input type="radio" name="style" id="african" value="african">
+                    <label for="african">African Lo-Fi</label>
+                </div>
+                <div class="radio-card">
+                    <input type="radio" name="style" id="asian" value="asian">
+                    <label for="asian">Asian Lo-Fi</label>
+                </div>
+                <div class="radio-card">
+                    <input type="radio" name="style" id="latino" value="latino">
+                    <label for="latino">Latino Lo-Fi</label>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title"><i class="fas fa-sliders-h"></i> Textures</div>
+            <div class="texture-grid">
+                <button class="texture-btn" data-texture="rain">🌧️ Rain</button>
+                <button class="texture-btn" data-texture="vinyl">📀 Vinyl</button>
+                <button class="texture-btn" data-texture="city">🏙️ City</button>
+                <button class="texture-btn" data-texture="typing">⌨️ Typing</button>
+            </div>
+        </div>
+
+        <button id="generateBtn" class="btn-generate">
+            <i class="fas fa-bolt"></i> Initialiser la Génération
+        </button>
+
+        <div>
+            <div class="section-title">Status Console</div>
+            <div class="console" id="console">
+                <div class="console-line">System initialized.</div>
+                <div class="console-line">Waiting for input...</div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="library-panel">
+        <div class="library-header">
+            <h2><i class="fas fa-folder-open"></i> Bibliothèque Locale</h2>
+            <span class="badge" id="track-count">0 tracks</span>
+        </div>
+        
+        <div id="track-list" class="track-list">
+            <div class="empty-library">
+                <i class="fas fa-music"></i>
+                <p>Aucun morceau généré</p>
+                <p>Utilisez le générateur pour créer votre première track</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="player-bar">
+    <canvas id="visualizer"></canvas>
+    
+    <div class="player-left">
+        <div id="player-art" class="track-icon">
+            <i class="fas fa-compact-disc"></i>
+        </div>
+        <div class="current-track-info">
+            <h4 id="player-title">Aucun morceau</h4>
+            <p id="player-meta">Sélectionnez une piste</p>
+        </div>
+    </div>
+
+    <div class="player-center">
+        <div class="controls">
+            <button class="btn-control" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+            <button class="btn-control btn-play" id="playPauseBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="btn-control" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+        </div>
+        <div class="progress-container">
+            <span id="currentTime">0:00</span>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="totalTime">0:00</span>
+        </div>
+    </div>
+
+    <div class="player-right">
+        <i class="fas fa-volume-down"></i>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80">
+    </div>
+</div>
+{% endblock %}
